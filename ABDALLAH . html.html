@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDALLAH | My Website</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #050817;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+/* خلفية النجوم */
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+/* القمر */
+.moon {
+    position: fixed;
+    top: 50px;
+    left: 50px;
+    width: 90px;
+    height: 90px;
+    background: #fff5ce;
+    border-radius: 50%;
+    box-shadow: 0 0 30px #fff5ce,
+                0 0 80px rgba(255,245,206,0.4);
+    z-index: 1;
+}
+/* الشهب */
+.meteor {
+    position: fixed;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to left, white, transparent);
+    transform: rotate(-35deg);
+    animation: shooting 3s linear infinite;
+    z-index: 1;
+}
+@keyframes shooting {
+    0% {
+        transform: translate(0,0) rotate(-35deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-500px,500px) rotate(-35deg);
+        opacity: 0;
+    }
+}
+/* المحتوى */
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+/* الصندوق الزجاجي */
+.box {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(80,150,255,0.15);
+    animation: appear 1.5s ease;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+h1 {
+    color: #65d6ff;
+    font-size: 30px;
+    text-shadow: 0 0 15px #65d6ff;
+}
+h2 {
+    font-size: 23px;
+}
+p {
+    line-height: 2;
+    font-size: 17px;
+}
+/* الساعة */
+.clock {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 15px;
+}
+#time {
+    color: #65d6ff;
+    font-size: 28px;
+    font-weight: bold;
+    direction: ltr;
+}
+#date {
+    font-size: 14px;
+    color: #ccc;
+}
+/* الأزرار */
+button {
+    border: none;
+    padding: 13px 22px;
+    margin: 7px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #65d6ff;
+    color: #06101d;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #65d6ff;
+}
+/* الرسالة */
+#message {
+    color: #65d6ff;
+    font-weight: bold;
+}
+.footer {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="moon"></div>
+<div class="container">
+<div class="box">
+<h1>ABDALLAH</h1>
+<h2>أهلاً بكم في عالمي 🚀</h2>
+<p>أنا عبدالله محمد سعيد</p>
+<p>طالب في مدرسة جيل الجزيرة.</p>
+<p>
+هذا أول إنجاز لي في مجال البرمجة،
+وبداية رحلتي في عالم التكنولوجيا والإبداع.
+</p>
+<div class="clock">
+<div id="time">00:00:00</div>
+<div id="date"></div>
+</div>
+<button onclick="changeColor()">
+🎨 تغيير الألوان
+</button>
+<button onclick="showMessage()">
+🚀 اكتشف المزيد
+</button>
+<p id="message"></p>
+<div class="footer">
+© 2026 ABDALLAH | MY FIRST WEBSITE
+</div>
+</div>
+</div>
+<script>
+/* إنشاء النجوم */
+const stars = document.getElementById("stars");
+for(let i = 0; i < 180; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    let size = Math.random() * 3 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    stars.appendChild(star);
+}
+/* إنشاء الشهب */
+for(let i = 0; i < 5; i++) {
+    let meteor = document.createElement("div");
+    meteor.className = "meteor";
+    meteor.style.top = Math.random() * 70 + "%";
+    meteor.style.left = Math.random() * 100 + "%";
+    meteor.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(meteor);
+}
+/* الساعة والتاريخ */
+function updateClock() {
+    const now = new Date();
+    document.getElementById("time").textContent =
+    now.toLocaleTimeString("ar-EG");
+    document.getElementById("date").textContent =
+    now.toLocaleDateString("ar-EG", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
+/* تغيير الألوان */
+let colors = [
+    "#65d6ff",
+    "#c084fc",
+    "#5eead4",
+    "#f9a8d4",
+    "#facc15"
+];
+let colorIndex = 0;
+function changeColor() {
+    colorIndex = (colorIndex + 1) % colors.length;
+    document.documentElement.style.setProperty(
+        "--main-color",
+        colors[colorIndex]
+    );
+    document.querySelector("h1").style.color = colors[colorIndex];
+    document.querySelector("h1").style.textShadow =
+    "0 0 15px " + colors[colorIndex];
+    document.querySelectorAll("button").forEach(button => {
+        button.style.background = colors[colorIndex];
+    });
+}
+/* الزر التفاعلي */
+function showMessage() {
+    document.getElementById("message").textContent =
+    "✨ هذه مجرد البداية.. انتظروا إنجازاتي القادمة!";
+}
+</script>
+</body>
+</html>
